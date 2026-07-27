@@ -1,5 +1,8 @@
 # gradle-script-grammar
 
+## Version 0.7
+* [feat]: expose nested/dotted/callable DSL blocks in the parse tree.
+
 ## Version 0.6
 * [feat]: add type-safe project dependencies to the grammar.
 * [feat]: support `dependencies` referenced with dot syntax
