@@ -147,6 +147,27 @@ final class GradleScriptSpec extends Specification {
     verifyDependency(dep: declarations[4].dependency(), externalDependency: true)
   }
 
+  def "can parse file dependencies with chained method calls"() {
+    given:
+    def script = """
+        dependencies {
+            compileOnlyApi(files(provider.get().location))
+            implementation 'com.example:library:1.0'
+        }
+    """.stripIndent()
+
+    when:
+    def parsed = parseScript(script)
+    def block = parsed.tree.children.find { it instanceof GradleScript.DependenciesContext }
+    def declarations = block.normalDeclaration()
+
+    then:
+    assertThat(declarations.size()).isEqualTo(2)
+    verifyDependency(dep: declarations[0].dependency(), fileDependency: true)
+    assertThat(parsed.tokens.getText(declarations[0].dependency())).isEqualTo("files(provider.get().location)")
+    assertThat(declarations[0].dependency().fileDependency().ID().text).isEqualTo("provider.get")
+  }
+
   def "can parse complex script"() {
     given:
     def sourceFile = dir.resolve('build.gradle')
