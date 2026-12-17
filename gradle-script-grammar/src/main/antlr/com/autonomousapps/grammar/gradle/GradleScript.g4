@@ -64,7 +64,7 @@ projectMapEntry
 // We don't need a matching PARENS_OPEN because FILE and FILES include the opening parens
 // this is dumb and should be fixed.
 fileDependency
-    :   (FILE|FILES) quote? ID quote? PARENS_CLOSE
+    :   (FILE|FILES) quote? ID quote? (callArguments callArgument*)? PARENS_CLOSE
     ;
 
 // Closures stay opaque except for nested blocks such as artifact { type = "aar" }.
